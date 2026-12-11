@@ -22,7 +22,7 @@ WORKDIR /app
 
 COPY Gemfile Gemfile.lock ./
 RUN bundle config set --local without development \
-  && bundle install --jobs 4 --retry 3
+  && bundle install --retry 3
 
 COPY package.json package-lock.json ./
 RUN npm ci
